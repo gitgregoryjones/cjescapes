@@ -52,7 +52,7 @@ function cjescapes_theme_image_options() {
         ),
         'cjescapes_home_hero_image_id' => array(
             'label'       => __( 'CJ Travel Escapes Hero Image', 'cjescapes' ),
-            'description' => __( 'Large hero background at the top of the CJ Travel Escapes template.', 'cjescapes' ),
+            'description' => __( 'Full-screen animated/background image at the top of the CJ Travel Escapes template.', 'cjescapes' ),
         ),
         'cjescapes_home_about_background_image_id' => array(
             'label'       => __( 'CJ Travel Escapes About Background Image', 'cjescapes' ),
@@ -67,9 +67,13 @@ function cjescapes_theme_image_options() {
             'description' => __( 'Image used for the romantic honeymoon service card.', 'cjescapes' ),
         ),
 
+        'cjescapes_home_destination_card_background_image_id' => array(
+            'label'       => __( 'CJ Travel Escapes Destination Card Background Image', 'cjescapes' ),
+            'description' => __( 'Decorative background image used by one of the destination card overlays.', 'cjescapes' ),
+        ),
         'cjescapes_home_hero_overlay_image_id' => array(
             'label'       => __( 'CJ Travel Escapes Hero Overlay Image', 'cjescapes' ),
-            'description' => __( 'Animated/decorative image layered over the hero section.', 'cjescapes' ),
+            'description' => __( 'Legacy decorative hero overlay image option; the main hero now uses CJ Travel Escapes Hero Image.', 'cjescapes' ),
         ),
         'cjescapes_home_chandra_large_image_id' => array(
             'label'       => __( 'CJ Travel Escapes Chandra Large Image', 'cjescapes' ),
