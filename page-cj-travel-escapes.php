@@ -300,7 +300,65 @@ get_header();
                 </div>
                 
                 
+                <?php
+                $service_cards = get_posts(
+                    array(
+                        'post_type'      => 'cj_service_card',
+                        'post_status'    => 'publish',
+                        'posts_per_page' => -1,
+                        'orderby'        => array(
+                            'menu_order' => 'ASC',
+                            'date'       => 'ASC',
+                        ),
+                    )
+                );
+                ?>
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <?php if ( ! empty( $service_cards ) ) : ?>
+                        <?php foreach ( $service_cards as $service_card ) : ?>
+                            <?php
+                            $service_id          = $service_card->ID;
+                            $short_description   = get_post_meta( $service_id, '_cjescapes_service_short_description', true );
+                            $button_text         = get_post_meta( $service_id, '_cjescapes_service_button_text', true );
+                            $button_url          = get_post_meta( $service_id, '_cjescapes_service_button_url', true );
+                            $service_image       = get_the_post_thumbnail_url( $service_id, 'large' );
+                            $service_features    = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', wp_strip_all_tags( $service_card->post_content ) ) ) );
+                            $service_description = $short_description ?: wp_trim_words( wp_strip_all_tags( $service_card->post_content ), 28 );
+                            $button_text         = $button_text ?: __( 'Learn More', 'cjescapes' );
+                            $button_url          = $button_url ?: '#contact';
+                            ?>
+                            <div class="card-hover bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 animate-fade-in">
+                                <?php if ( $service_image ) : ?>
+                                    <div class="h-48 rounded-2xl overflow-hidden mb-6">
+                                        <img src="<?php echo esc_url( $service_image ); ?>" alt="<?php echo esc_attr( get_the_title( $service_id ) ); ?>" class="w-full h-full object-cover luxury-frame">
+                                    </div>
+                                <?php else : ?>
+                                    <div class="inline-flex p-4 rounded-2xl bg-gradient-to-r from-teal-500 to-sky-500 text-white mb-6">
+                                        <i class="fas fa-concierge-bell text-2xl"></i>
+                                    </div>
+                                <?php endif; ?>
+                                <h3 class="text-2xl font-bold mb-4"><?php echo esc_html( get_the_title( $service_id ) ); ?></h3>
+                                <?php if ( $service_description ) : ?>
+                                    <p class="text-slate-600 mb-6"><?php echo esc_html( $service_description ); ?></p>
+                                <?php endif; ?>
+                                <?php if ( ! empty( $service_features ) ) : ?>
+                                    <ul class="space-y-3 mb-8">
+                                        <?php foreach ( $service_features as $service_feature ) : ?>
+                                            <li class="flex items-center gap-2">
+                                                <i class="fas fa-check-circle text-teal-500"></i>
+                                                <span class="text-sm"><?php echo esc_html( $service_feature ); ?></span>
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                <?php endif; ?>
+                                <a href="<?php echo esc_url( $button_url ); ?>" class="text-teal-600 font-semibold flex items-center gap-2 group">
+                                    <?php echo esc_html( $button_text ); ?>
+                                    <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                                </a>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else : ?>
+
                     
                     <div class="card-hover bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 animate-fade-in">
                         <div class="inline-flex p-4 rounded-2xl bg-gradient-to-r from-teal-500 to-sky-500 text-white mb-6" style="background-image: url(&quot;https://cdn.shopify.com/s/files/1/0162/2116/files/Screenshot_2026-01-21_at_3.08.23_PM.png?v=1768988322&quot;);">
@@ -387,6 +445,8 @@ get_header();
                             <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
                         </a>
                     </div>
+                    <?php endif; ?>
+                </div>
                 </div>
             </div>
         <div class="destination-badge">Premium Services</div><div class="floating-travel-element" data-depth="0.16" style="--journey-parallax: 183.04px;"><i class="fas fa-concierge-bell"></i></div><div class="passport-stamp"><i class="fas fa-stamp"></i></div></section><div class="journey-divider"></div>
