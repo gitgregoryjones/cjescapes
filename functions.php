@@ -17,6 +17,7 @@ add_action( 'after_setup_theme', 'cjescapes_theme_setup' );
 
 function cjescapes_enqueue_assets() {
     wp_enqueue_style( 'cjescapes-style', get_stylesheet_uri(), array(), '1.0.0' );
+    wp_enqueue_script( 'cjescapes-navigation', get_template_directory_uri() . '/theme-navigation.js', array(), '1.0.0', true );
 }
 add_action( 'wp_enqueue_scripts', 'cjescapes_enqueue_assets' );
 
@@ -37,6 +38,18 @@ function cjescapes_managed_image_url( $option_name, $fallback_relative_path ) {
 
 function cjescapes_theme_image_options() {
     return array(
+        'cjescapes_header_background_image_id' => array(
+            'label'       => __( 'CJ Escapes Header Background Image', 'cjescapes' ),
+            'description' => __( 'Background image used behind the shared site header/navigation.', 'cjescapes' ),
+        ),
+        'cjescapes_header_mobile_logo_image_id' => array(
+            'label'       => __( 'CJ Escapes Mobile Header Logo', 'cjescapes' ),
+            'description' => __( 'Logo image shown in the mobile header.', 'cjescapes' ),
+        ),
+        'cjescapes_header_desktop_logo_image_id' => array(
+            'label'       => __( 'CJ Escapes Desktop Header Logo', 'cjescapes' ),
+            'description' => __( 'Round logo image shown in the desktop header.', 'cjescapes' ),
+        ),
         'cjescapes_home_hero_image_id' => array(
             'label'       => __( 'CJ Travel Escapes Hero Image', 'cjescapes' ),
             'description' => __( 'Large hero background at the top of the CJ Travel Escapes template.', 'cjescapes' ),
